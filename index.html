@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Video Klipper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>Video Klipper</h1>
+        <p>Versi 1 — upload, potong, pertahankan audio, preview, download.</p>
+      </div>
+      <span id="statusDot" class="dot offline"></span>
+    </header>
+
+    <section class="card">
+      <label class="upload" id="dropZone">
+        <input id="videoInput" type="file" accept="video/*,.mkv,.ts,.m4v">
+        <strong>Pilih atau tarik video ke sini</strong>
+        <small>MP4, MKV, MOV, WebM, AVI, M4V, TS — pemrosesan dilakukan di PC kamu.</small>
+      </label>
+      <div id="fileInfo" class="info hidden"></div>
+    </section>
+
+    <section id="editor" class="card hidden">
+      <video id="sourceVideo" controls preload="metadata"></video>
+
+      <div class="timeline">
+        <div class="field">
+          <label>Mulai (detik)</label>
+          <input id="startInput" type="number" min="0" step="0.01" value="0">
+        </div>
+        <div class="field">
+          <label>Selesai (detik)</label>
+          <input id="endInput" type="number" min="0" step="0.01" value="0">
+        </div>
+        <button id="useCurrentBtn" class="secondary">Pakai posisi video</button>
+      </div>
+
+      <div class="actions">
+        <button id="makeClipBtn" class="primary">Buat Clip</button>
+      </div>
+
+      <div id="jobBox" class="job hidden">
+        <div class="progress"><span id="progressBar"></span></div>
+        <p id="jobMessage">Menunggu...</p>
+      </div>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h2>Hasil Clip</h2>
+      <video id="resultVideo" controls preload="metadata"></video>
+      <div id="validation" class="validation"></div>
+      <a id="downloadBtn" class="download" download>Download MP4</a>
+    </section>
+
+    <section class="card">
+      <h2>Checklist</h2>
+      <ul>
+        <li>Video output MP4 H.264 + AAC.</li>
+        <li>Audio dipetakan dari sumber jika tersedia.</li>
+        <li>Hasil dicek ulang menggunakan ffprobe.</li>
+        <li>File diproses lokal, bukan dikirim ke server GitHub.</li>
+      </ul>
+    </section>
+
+    <p id="error" class="error hidden"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
